@@ -1,27 +1,705 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OhMyOption</title>
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OhMyOption — 一个 Option 键，六个效率工具开箱即用</title>
+<meta name="description" content="OhMyOption 是一款 macOS 菜单栏效率工具：截图、剪贴板、待办、短语、便利贴和应用切换共用一套 Option 快捷键，开箱即用。不占 Dock，不联网，数据只留在你的 Mac。">
+<link rel="canonical" href="https://kvker.github.io/ohmyoption-pages/">
+<meta name="theme-color" content="#05070c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OhMyOption — 一个 Option 键，六个效率工具开箱即用">
+<meta property="og:description" content="截图、剪贴板、待办、短语、便利贴和应用切换，收进同一套快捷键。开箱即用，macOS 15+，Apple Silicon，数据只存在本机。">
+<meta property="og:url" content="https://kvker.github.io/ohmyoption-pages/">
+<meta property="og:image" content="https://kvker.github.io/ohmyoption-pages/assets/img/2-clipboard.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "OhMyOption",
+  "operatingSystem": "macOS 15.0 或更高版本，Apple Silicon",
+  "applicationCategory": "UtilitiesApplication",
+  "description": "以 Option 键为统一入口的 macOS 效率工具，包含截图、剪贴板、待办、短语、便利贴和应用切换六个模块。",
+  "url": "https://kvker.github.io/ohmyoption-pages/",
+  "image": "https://kvker.github.io/ohmyoption-pages/assets/img/2-clipboard.webp",
+  "offers": {
+    "@type": "Offer",
+    "price": "38",
+    "priceCurrency": "CNY"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "污斑兔"
+  }
+}
+</script>
 </head>
 <body>
-<main>
-  <header>
-    <div class="logo">⌥</div>
-    <div>
-      <h1>OhMyOption</h1>
-      <div class="sub">围绕 Option 键的 macOS 效率助手</div>
-    </div>
-  </header>
-  <div class="card">
-    <p>把截图、剪贴板、待办、短语和应用切换收进同一套快捷键。</p>
-    <p><strong>⌥S</strong> 区域截图（遮罩内按空格整屏） · <strong>⌥C</strong> 剪贴板 · <strong>⌥D</strong> 待办 · <strong>⌥P</strong> 短语 · <strong>⌥N</strong> 便利贴 · <strong>⌥A</strong> 应用切换。</p>
-    <p>菜单栏常驻，数据只保存在本机，不联网、不上传。需要 macOS 15.0 或更高版本与 Apple Silicon。</p>
-    <p><a href="privacy.html">隐私政策</a> · <a href="support.html">技术支持</a></p>
+
+<div class="aurora" aria-hidden="true">
+  <span class="a1"></span>
+  <span class="a2"></span>
+  <span class="a3"></span>
+</div>
+<div class="grid-lines" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top" aria-label="OhMyOption 首页">
+      <span class="brand-mark" aria-hidden="true">⌥</span>
+      OhMyOption
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#shortcuts">快捷键</a>
+      <a href="#demo">演示</a>
+      <a href="#screens">界面</a>
+      <a href="#privacy">隐私</a>
+      <a href="#price">价格</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <button type="button" class="btn btn-ghost btn-sm nav-cta" data-beta-open>申请内测</button>
   </div>
-  <footer>© 2026 Yue Zhao</footer>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="status-pill"><i class="dot" aria-hidden="true"></i>已在 App Store 审核中</span>
+        <h1>一个 <span class="glyph" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5 9.2h5.2l11.4 14.4h5.2M23.4 9.2H28" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> 键<br>六个效率工具开箱即用</h1>
+        <p class="hero-lead">截图、剪贴板、待办、短语、便利贴和应用切换，共用一套按键语法和同一份本地数据。不折腾配置，装好就是一套做好的默认最佳实践；菜单栏常驻，不占 Dock，不联网。</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" data-beta-open>
+            申请 TestFlight 内测
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <a class="btn btn-ghost" href="#demo">看看它能做什么</a>
+        </div>
+        <div class="hero-meta">
+          <span>macOS 15 或更高版本</span>
+          <span>Apple Silicon</span>
+          <span>¥38 一次买断</span>
+        </div>
+      </div>
+
+      <div class="hero-visual" id="heroVisual" aria-hidden="true">
+        <div class="hv-glow"></div>
+        <div class="hv-deck" id="heroDeck">
+
+          <div class="panel p-back-l">
+            <div class="panel-bar">
+              <span class="lights"><i></i><i></i><i></i></span>
+              <span class="panel-title">待办</span>
+              <span class="keycap"><span class="sym">⌥</span>D</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-check on"></span>
+              <span class="mini-text mini-done">重拍 6 张商店截图</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-check"></span>
+              <span class="mini-text">整理 1.0.1 更新说明</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-check"></span>
+              <span class="mini-text">评估自动粘贴方案</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-check"></span>
+              <span class="mini-text">给官网接入监控</span>
+            </div>
+          </div>
+
+          <div class="panel p-back-r">
+            <div class="panel-bar">
+              <span class="lights"><i></i><i></i><i></i></span>
+              <span class="panel-title">应用切换</span>
+              <span class="keycap"><span class="sym">⌥</span>A</span>
+            </div>
+            <div class="mini-apps">
+              <span class="mini-app" style="background:linear-gradient(150deg,#60a5fa,#2563eb)">F<b>1</b></span>
+              <span class="mini-app" style="background:linear-gradient(150deg,#38bdf8,#0284c7)">S<b>2</b></span>
+              <span class="mini-app is-on" style="background:linear-gradient(150deg,#34d399,#059669)">W<b>3</b></span>
+              <span class="mini-app" style="background:linear-gradient(150deg,#818cf8,#4f46e5)">C<b>4</b></span>
+              <span class="mini-app" style="background:linear-gradient(150deg,#fbbf24,#d97706)">N<b>5</b></span>
+              <span class="mini-app" style="background:linear-gradient(150deg,#f472b6,#db2777)">♪<b>6</b></span>
+              <span class="mini-app" style="background:linear-gradient(150deg,#c084fc,#7e22ce)">P<b>7</b></span>
+              <span class="mini-app" style="background:linear-gradient(150deg,#475569,#1e293b)">&gt;_<b>8</b></span>
+              <span class="mini-app" style="background:linear-gradient(150deg,#94a3b8,#475569)">⚙<b>9</b></span>
+              <span class="mini-app" style="background:linear-gradient(150deg,#94a3b8,#334155)">✉<b>0</b></span>
+            </div>
+          </div>
+
+          <div class="panel p-main">
+            <div class="panel-bar">
+              <span class="lights"><i></i><i></i><i></i></span>
+              <span class="panel-title">剪贴板历史</span>
+              <span class="keycap"><span class="sym">⌥</span>C</span>
+            </div>
+            <div class="mini-row is-on">
+              <span class="mini-idx">1</span>
+              <span class="mini-text">https://developer.apple.com/design/</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-idx">2</span>
+              <span class="mini-text">下周三下午 3 点，产品评审</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-idx">3</span>
+              <span class="mini-text">你好，这是从剪贴板复制的一段示例文字。</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-idx">4</span>
+              <span class="mini-text">open ~/Downloads</span>
+            </div>
+          </div>
+
+        </div>
+        <div class="hv-key"><svg viewBox="0 0 32 32" fill="none"><path d="M5 9.2h5.2l11.4 14.4h5.2M23.4 9.2H28" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 快捷键一览 -->
+  <section class="shortcuts" id="shortcuts">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>记住一个修饰键就够了</h2>
+        <p>所有功能都挂在 Option 上。后缀字母取对应英文单词的首字母，和设置页里的说明一致；数字键用于当下这一屏的快速选择；截图遮罩内按一下空格即可整屏预选。</p>
+      </div>
+      <div class="shortcut-grid reveal">
+        <article class="sc-card">
+          <span class="keycap"><span class="sym">⌥</span>S</span>
+          <h3>区域截图</h3>
+          <p class="sc-desc">拖动选区，遮罩内直接标注</p>
+          <p class="sc-note">S = Screenshot</p>
+        </article>
+        <article class="sc-card">
+          <span class="keycap">空格</span>
+          <h3>整屏截图</h3>
+          <p class="sc-desc">⌥S 进入遮罩后按一下，预选整屏</p>
+          <p class="sc-note">空格 = 整屏选取</p>
+        </article>
+        <article class="sc-card">
+          <span class="keycap"><span class="sym">⌥</span>C</span>
+          <h3>剪贴板</h3>
+          <p class="sc-desc">文字、图片、文件统一记</p>
+          <p class="sc-note">C = Clipboard</p>
+        </article>
+        <article class="sc-card">
+          <span class="keycap"><span class="sym">⌥</span>D</span>
+          <h3>待办</h3>
+          <p class="sc-desc">回车连续记录，数字切换完成</p>
+          <p class="sc-note">D = Do（待办）<br>T 被系统占了 T T</p>
+        </article>
+        <article class="sc-card">
+          <span class="keycap"><span class="sym">⌥</span>P</span>
+          <h3>短语</h3>
+          <p class="sc-desc">常用文案，数字直接复制</p>
+          <p class="sc-note">P = Phrase</p>
+        </article>
+        <article class="sc-card">
+          <span class="keycap"><span class="sym">⌥</span>N</span>
+          <h3>便利贴</h3>
+          <p class="sc-desc">空格速记，回车落位，失焦即收起</p>
+          <p class="sc-note">N = Sticker Note</p>
+        </article>
+        <article class="sc-card">
+          <span class="keycap"><span class="sym">⌥</span>A</span>
+          <h3>应用切换</h3>
+          <p class="sc-desc">按 Dock 顺序，⌥1–0 直达</p>
+          <p class="sc-note">A = Application</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 交互演示 -->
+  <section id="demo">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>把键盘交给你，现场试一次</h2>
+        <p>按下 <span class="keycap" style="height:26px;min-width:26px;padding:0 7px;font-size:12px"><span class="sym">⌥</span></span> 加下面任意一个字母，右侧面板会立刻切换。没有键盘时，直接点左边。</p>
+      </div>
+
+      <div class="demo-wrap reveal">
+        <div class="demo-tabs" role="tablist" aria-label="功能演示">
+          <button class="demo-tab" role="tab" id="tab-shot" aria-controls="panel-shot" aria-selected="true" data-key="KeyS">
+            <span class="keycap"><span class="sym">⌥</span>S</span><span class="label">区域截图</span>
+          </button>
+          <button class="demo-tab" role="tab" id="tab-clip" aria-controls="panel-clip" aria-selected="false" data-key="KeyC" tabindex="-1">
+            <span class="keycap"><span class="sym">⌥</span>C</span><span class="label">剪贴板</span>
+          </button>
+          <button class="demo-tab" role="tab" id="tab-todo" aria-controls="panel-todo" aria-selected="false" data-key="KeyD" tabindex="-1">
+            <span class="keycap"><span class="sym">⌥</span>D</span><span class="label">待办</span>
+          </button>
+          <button class="demo-tab" role="tab" id="tab-phrase" aria-controls="panel-phrase" aria-selected="false" data-key="KeyP" tabindex="-1">
+            <span class="keycap"><span class="sym">⌥</span>P</span><span class="label">短语</span>
+          </button>
+          <button class="demo-tab" role="tab" id="tab-sticker" aria-controls="panel-sticker" aria-selected="false" data-key="KeyN" tabindex="-1">
+            <span class="keycap"><span class="sym">⌥</span>N</span><span class="label">便利贴</span>
+          </button>
+          <button class="demo-tab" role="tab" id="tab-apps" aria-controls="panel-apps" aria-selected="false" data-key="KeyA" tabindex="-1">
+            <span class="keycap"><span class="sym">⌥</span>A</span><span class="label">应用切换</span>
+          </button>
+          <p class="demo-hint">提示：⌥S 进入遮罩后按一下空格，即可整屏预选。</p>
+        </div>
+
+        <div class="demo-stage">
+
+          <div class="demo-panel is-enter" id="panel-shot" role="tabpanel" aria-labelledby="tab-shot">
+            <div class="panel-bar">
+              <span class="lights"><i></i><i></i><i></i></span>
+              <span class="panel-title">截图标注</span>
+              <span class="keycap"><span class="sym">⌥</span>S</span>
+            </div>
+            <div class="demo-body">
+              <div class="shot-wrap">
+                <div class="shot-scene">
+                  <div class="mock-doc">
+                    <div class="mock-side"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                    <div class="mock-main">
+                      <div class="mock-title"></div>
+                      <div class="mock-line"></div>
+                      <div class="mock-line"></div>
+                      <div class="mock-line"></div>
+                      <div class="mock-line"></div>
+                      <div class="mock-chip"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="shot-select"><i></i><i></i><i></i><i></i></div>
+                <div class="shot-annot"></div>
+                <div class="shot-tools">
+                  <span class="tool is-on" title="矩形"><svg viewBox="0 0 16 16"><rect x="3" y="4.5" width="10" height="7" rx="1.2"/></svg></span>
+                  <span class="tool" title="椭圆"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="5" ry="3.8"/></svg></span>
+                  <span class="tool" title="箭头"><svg viewBox="0 0 16 16"><path d="M3 13 12.5 3.5M12.5 3.5H8.5M12.5 3.5v4"/></svg></span>
+                  <span class="tool" title="画笔"><svg viewBox="0 0 16 16"><path d="M3 13.5 4.4 9.8l7-7 2.8 2.8-7 7z"/></svg></span>
+                  <span class="tool" title="马赛克"><svg viewBox="0 0 16 16"><path d="M3 3h4v4H3zM9 3h4v4H9zM3 9h4v4H3zM9 9h4v4H9z"/></svg></span>
+                  <span class="tool" title="文字"><svg viewBox="0 0 16 16"><path d="M3.5 4h9M8 4v9"/></svg></span>
+                  <span class="tool-sep"></span>
+                  <span class="tool" title="复制"><svg viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1.4"/><path d="M10.5 5.5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v5.5a1 1 0 0 0 1 1h1.5"/></svg></span>
+                  <span class="tool" title="保存"><svg viewBox="0 0 16 16"><path d="M8 2.5v7.5m0 0 3-3m-3 3-3-3M3 13.5h10"/></svg></span>
+                </div>
+              </div>
+            </div>
+            <div class="demo-foot">
+              <span>拖动选区 · 遮罩内直接标注</span>
+              <span class="right">矩形 / 椭圆 / 箭头 / 画笔 / 马赛克 / 文字</span>
+            </div>
+          </div>
+
+          <div class="demo-panel" id="panel-clip" role="tabpanel" aria-labelledby="tab-clip" hidden>
+            <div class="panel-bar">
+              <span class="lights"><i></i><i></i><i></i></span>
+              <span class="panel-title">剪贴板历史</span>
+              <span class="keycap"><span class="sym">⌥</span>C</span>
+            </div>
+            <div class="demo-body">
+              <div class="fake-field">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.2" stroke="currentColor" stroke-width="1.6"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                按空格或点击搜索剪贴板…
+                <span class="esc">esc</span>
+              </div>
+              <div class="list">
+                <div class="row sel">
+                  <span class="idx">1</span>
+                  <span class="grow"><span class="t">https://developer.apple.com/design/</span><span class="s">Safari · 刚刚</span></span>
+                  <span class="x">×</span>
+                </div>
+                <div class="row">
+                  <span class="idx">2</span>
+                  <span class="grow"><span class="t">下周三下午 3 点，产品评审</span><span class="s">日历 · 刚刚</span></span>
+                  <span class="x">×</span>
+                </div>
+                <div class="row">
+                  <span class="idx">3</span>
+                  <span class="grow"><span class="t">macOS 15 新特性整理：窗口平铺、密码 App、iPhone 镜像</span><span class="s">备忘录 · 刚刚</span></span>
+                  <span class="x">×</span>
+                </div>
+                <div class="row">
+                  <span class="idx">4</span>
+                  <span class="grow"><span class="t">你好，这是从剪贴板复制的一段示例文字。</span><span class="s">文本编辑 · 刚刚</span></span>
+                  <span class="x">×</span>
+                </div>
+                <div class="row">
+                  <span class="idx">5</span>
+                  <span class="grow"><span class="t">open ~/Downloads</span><span class="s">终端 · 刚刚</span></span>
+                  <span class="x">×</span>
+                </div>
+              </div>
+            </div>
+            <div class="demo-foot">
+              <span>单击或数字 1–0：复制并关闭 · Esc 取消</span>
+              <span class="right">5 条 · 清空</span>
+            </div>
+          </div>
+
+          <div class="demo-panel" id="panel-todo" role="tabpanel" aria-labelledby="tab-todo" hidden>
+            <div class="panel-bar">
+              <span class="lights"><i></i><i></i><i></i></span>
+              <span class="panel-title">待办</span>
+              <span class="keycap"><span class="sym">⌥</span>D</span>
+            </div>
+            <div class="demo-body">
+              <div class="list">
+                <div class="row">
+                  <span class="idx">1</span>
+                  <span class="mini-check on"></span>
+                  <span class="grow"><span class="t mini-done">重拍 6 张 App Store 截图</span></span>
+                  <span class="flag">⚑</span>
+                </div>
+                <div class="row">
+                  <span class="idx">2</span>
+                  <span class="mini-check"></span>
+                  <span class="grow"><span class="t">整理 1.0.1 的更新说明</span></span>
+                  <span class="flag">⚑</span>
+                </div>
+                <div class="row">
+                  <span class="idx">3</span>
+                  <span class="mini-check"></span>
+                  <span class="grow"><span class="t">评估自动粘贴的系统扩展方案</span></span>
+                  <span class="flag dim">⚑</span>
+                </div>
+                <div class="row">
+                  <span class="idx">4</span>
+                  <span class="mini-check"></span>
+                  <span class="grow"><span class="t">给官网接入可用性监控</span></span>
+                  <span class="flag dim">⚑</span>
+                </div>
+              </div>
+              <div class="fake-field" style="margin:12px 0 0">
+                输入待办，回车继续…
+                <span class="esc">↵</span>
+              </div>
+            </div>
+            <div class="demo-foot">
+              <span>数字 1–9：切换完成 · 旗标区分优先级</span>
+              <span class="right">4 项 · 1 项已完成</span>
+            </div>
+          </div>
+
+          <div class="demo-panel" id="panel-phrase" role="tabpanel" aria-labelledby="tab-phrase" hidden>
+            <div class="panel-bar">
+              <span class="lights"><i></i><i></i><i></i></span>
+              <span class="panel-title">短语</span>
+              <span class="keycap"><span class="sym">⌥</span>P</span>
+            </div>
+            <div class="demo-body">
+              <div class="list">
+                <div class="row sel">
+                  <span class="idx">1</span>
+                  <span class="grow"><span class="t">感谢反馈，我们会在下个版本处理。</span><span class="s">刚刚使用</span></span>
+                </div>
+                <div class="row">
+                  <span class="idx">2</span>
+                  <span class="grow"><span class="t">您好，请问方便提供一下复现步骤吗？</span><span class="s">支持回复</span></span>
+                </div>
+                <div class="row">
+                  <span class="idx">3</span>
+                  <span class="grow"><span class="t">已收到，稍后同步进度。</span><span class="s">通用</span></span>
+                </div>
+                <div class="row">
+                  <span class="idx">4</span>
+                  <span class="grow"><span class="t">周一至周五 10:00–19:00 在线</span><span class="s">工作时间</span></span>
+                </div>
+              </div>
+              <div class="fake-field" style="margin:12px 0 0">
+                输入短语，回车继续…
+                <span class="esc">↵</span>
+              </div>
+            </div>
+            <div class="demo-foot">
+              <span>数字 1–9：复制并关闭 · 复制会进入剪贴板历史</span>
+              <span class="right">4 条</span>
+            </div>
+          </div>
+
+          <div class="demo-panel" id="panel-sticker" role="tabpanel" aria-labelledby="tab-sticker" hidden>
+            <div class="panel-bar">
+              <span class="lights"><i></i><i></i><i></i></span>
+              <span class="panel-title">便利贴</span>
+              <span class="keycap"><span class="sym">⌥</span>N</span>
+            </div>
+            <div class="demo-body">
+              <div class="sticker-desk">
+                <div class="sticker-card is-active">
+                  <div class="sticker-top"><span class="sticker-x">×</span><span class="sticker-num">1</span></div>
+                  <p>下周三前把首页改版稿发出去</p>
+                </div>
+                <div class="sticker-card is-ghost">
+                  <div class="sticker-top"><span class="sticker-x">×</span><span class="sticker-num">2</span></div>
+                  <p class="sticker-placeholder">按空格输入…</p>
+                </div>
+              </div>
+            </div>
+            <div class="demo-foot">
+              <span>空格书写 · Return 落位 · Esc 收起</span>
+              <span class="right">每屏 1–0 标记</span>
+            </div>
+          </div>
+
+          <div class="demo-panel" id="panel-apps" role="tabpanel" aria-labelledby="tab-apps" hidden>
+            <div class="panel-bar">
+              <span class="lights"><i></i><i></i><i></i></span>
+              <span class="panel-title">应用切换</span>
+              <span class="keycap"><span class="sym">⌥</span>A</span>
+            </div>
+            <div class="demo-body">
+              <div class="app-grid">
+                <span class="app-cell"><span class="app-icon" style="background:linear-gradient(150deg,#60a5fa,#2563eb)">F<b>1</b></span><span class="app-name">Finder</span></span>
+                <span class="app-cell"><span class="app-icon" style="background:linear-gradient(150deg,#38bdf8,#0284c7)">S<b>2</b></span><span class="app-name">Safari</span></span>
+                <span class="app-cell"><span class="app-icon" style="background:linear-gradient(150deg,#93c5fd,#3b82f6)">M<b>3</b></span><span class="app-name">邮件</span></span>
+                <span class="app-cell"><span class="app-icon" style="background:linear-gradient(150deg,#fcd34d,#d97706)">N<b>4</b></span><span class="app-name">备忘录</span></span>
+                <span class="app-cell"><span class="app-icon" style="background:linear-gradient(150deg,#34d399,#059669)">W<b>5</b></span><span class="app-name">微信</span></span>
+                <span class="app-cell"><span class="app-icon" style="background:linear-gradient(150deg,#818cf8,#4f46e5)">C<b>6</b></span><span class="app-name">代码</span></span>
+                <span class="app-cell"><span class="app-icon" style="background:linear-gradient(150deg,#475569,#1e293b)">&gt;_<b>7</b></span><span class="app-name">终端</span></span>
+                <span class="app-cell"><span class="app-icon" style="background:linear-gradient(150deg,#f472b6,#db2777)">♪<b>8</b></span><span class="app-name">音乐</span></span>
+                <span class="app-cell"><span class="app-icon" style="background:linear-gradient(150deg,#c084fc,#7e22ce)">P<b>9</b></span><span class="app-name">照片</span></span>
+                <span class="app-cell"><span class="app-icon" style="background:linear-gradient(150deg,#94a3b8,#475569)">⚙<b>0</b></span><span class="app-name">系统设置</span></span>
+              </div>
+            </div>
+            <div class="demo-foot">
+              <span>按 Dock 固定顺序排列，Finder 固定为 1</span>
+              <span class="right">⌥1–0 直达</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 真实界面 -->
+  <section id="screens">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>没有渲染图，都是真界面</h2>
+        <p>下面是 App Store 提交用的截图，浅色侧边说明与深色面板都来自应用本身。</p>
+      </div>
+    </div>
+    <div class="container">
+      <div class="gallery-scroll reveal" id="gallery">
+        <figure class="shot" data-full="assets/img/1-settings.webp?v=20261213">
+          <img src="assets/img/1-settings-640.webp?v=20261213" srcset="assets/img/1-settings-640.webp?v=20261213 640w, assets/img/1-settings.webp?v=20261213 1280w" sizes="(max-width: 720px) 84vw, 560px" alt="OhMyOption 设置页，可查看与录制全部快捷键" width="1280" height="800" loading="lazy">
+          <figcaption>设置 — 录制快捷键，冲突即时提示</figcaption>
+        </figure>
+        <figure class="shot" data-full="assets/img/2-clipboard.webp">
+          <img src="assets/img/2-clipboard-640.webp" srcset="assets/img/2-clipboard-640.webp 640w, assets/img/2-clipboard.webp 1280w" sizes="(max-width: 720px) 84vw, 560px" alt="OhMyOption 剪贴板历史面板" width="1280" height="800" loading="lazy">
+          <figcaption>剪贴板 — 数字 1–0 直接复制</figcaption>
+        </figure>
+        <figure class="shot" data-full="assets/img/3-apps.webp">
+          <img src="assets/img/3-apps-640.webp" srcset="assets/img/3-apps-640.webp 640w, assets/img/3-apps.webp 1280w" sizes="(max-width: 720px) 84vw, 560px" alt="OhMyOption 应用切换面板" width="1280" height="800" loading="lazy">
+          <figcaption>应用切换 — 与 Dock 顺序保持一致</figcaption>
+        </figure>
+        <figure class="shot" data-full="assets/img/4-screenshot.webp?v=20261213">
+          <img src="assets/img/4-screenshot-640.webp?v=20261213" srcset="assets/img/4-screenshot-640.webp?v=20261213 640w, assets/img/4-screenshot.webp?v=20261213 1280w" sizes="(max-width: 720px) 84vw, 560px" alt="OhMyOption 截图标注界面" width="1280" height="800" loading="lazy">
+          <figcaption>截图 — 选区完成即可标注</figcaption>
+        </figure>
+        <figure class="shot" data-full="assets/img/5-todo.webp">
+          <img src="assets/img/5-todo-640.webp" srcset="assets/img/5-todo-640.webp 640w, assets/img/5-todo.webp 1280w" sizes="(max-width: 720px) 84vw, 560px" alt="OhMyOption 待办面板" width="1280" height="800" loading="lazy">
+          <figcaption>待办 — 回车连续记录，数字切换完成</figcaption>
+        </figure>
+        <figure class="shot" data-full="assets/img/6-phrase.webp">
+          <img src="assets/img/6-phrase-640.webp" srcset="assets/img/6-phrase-640.webp 640w, assets/img/6-phrase.webp 1280w" sizes="(max-width: 720px) 84vw, 560px" alt="OhMyOption 短语面板" width="1280" height="800" loading="lazy">
+          <figcaption>短语 — 常用文案随手取用</figcaption>
+        </figure>
+      </div>
+      <p class="gallery-hint">← 左右滑动查看全部 6 张，点击可放大</p>
+    </div>
+  </section>
+
+  <!-- 隐私 -->
+  <section id="privacy">
+    <div class="container privacy-grid">
+      <div class="reveal">
+        <div class="section-head" style="margin-bottom:0">
+          <h2>你的数据不出这台 Mac</h2>
+          <p>没有账号，没有云端，没有分析 SDK。OhMyOption 甚至不申请联网能力。</p>
+        </div>
+        <div class="privacy-cards">
+          <div class="pcard">
+            <span class="ico"><svg viewBox="0 0 18 18"><path d="M9 2.5 3.5 5v4.2c0 3.2 2.3 5.6 5.5 6.3 3.2-.7 5.5-3.1 5.5-6.3V5z"/><path d="M6.6 9.1 8.4 11l3-3.2"/></svg></span>
+            <div>
+              <h3>全部保存在本地</h3>
+              <p>剪贴板、待办、短语和截图都存在应用沙盒的 SQLite 与本地文件里。</p>
+            </div>
+          </div>
+          <div class="pcard">
+            <span class="ico"><svg viewBox="0 0 18 18"><circle cx="9" cy="6.2" r="2.8"/><path d="M3.4 15c.5-2.8 2.8-4.4 5.6-4.4s5.1 1.6 5.6 4.4"/></svg></span>
+            <div>
+              <h3>不需要账号</h3>
+              <p>打开即用。没有注册、登录、订阅，也没有应用内购买。</p>
+            </div>
+          </div>
+          <div class="pcard">
+            <span class="ico"><svg viewBox="0 0 18 18"><path d="M9 2.8v12.4M4.6 5.2h8.8M4.6 12.8h8.8"/><circle cx="9" cy="9" r="7" stroke-dasharray="2 2.4"/></svg></span>
+            <div>
+              <h3>没有埋点</h3>
+              <p>不联网、不上报、不统计。你用了什么功能，只有你自己知道。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow reveal">
+        <div class="flow-node">
+          <span class="k">输入</span>
+          <span>你在应用里的操作</span>
+          <span class="badge">本机</span>
+        </div>
+        <div class="flow-link"></div>
+        <div class="flow-node">
+          <span class="k">存储</span>
+          <span>沙盒内的 SQLite 与文件</span>
+          <span class="badge">本机</span>
+        </div>
+        <div class="flow-link"></div>
+        <div class="flow-node is-dead">
+          <span class="k">上传</span>
+          <span>云端服务器 / 第三方统计</span>
+          <span class="badge">不存在</span>
+        </div>
+        <p class="flow-note">唯一需要授权的系统能力是「屏幕录制」，只在你按下截图快捷键时使用；Dock 应用顺序通过本机只读偏好读取，同样不会离开设备。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 价格 -->
+  <section id="price">
+    <div class="container price-wrap">
+      <div class="reveal">
+        <div class="section-head" style="margin-bottom:0">
+          <h2>一次买断，<br>不订阅，不续费</h2>
+          <p>没有免费版与专业版的差别，也没有按年付费的入口。买下之后，这个工具就一直在你的菜单栏里。</p>
+        </div>
+        <div class="hero-meta" style="margin-top:24px">
+          <span>无账号体系</span>
+          <span>无应用内购买</span>
+          <span>App Store 购买与更新</span>
+        </div>
+      </div>
+
+      <div class="price-card reveal">
+        <span class="pill">macOS 15+ · Apple Silicon</span>
+        <div class="price-amount">
+          <span class="cur">¥</span><span class="num">38</span><span class="unit">一次买断</span>
+        </div>
+        <ul class="price-list">
+          <li>截图、剪贴板、待办、短语、便利贴、应用切换全部包含</li>
+          <li>菜单栏常驻，不占用 Dock</li>
+          <li>全部数据留在本机，不需要账号</li>
+          <li>通过 App Store 分发与更新</li>
+        </ul>
+        <button type="button" class="btn btn-primary" style="width:100%" data-beta-open>申请内测体验</button>
+        <p class="price-note">版本已提交审核，上架后这里会换成 App Store 链接。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>常见问题</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details class="faq-item">
+          <summary>需要给什么权限？</summary>
+          <div class="a">只需要「屏幕录制」，用于你主动触发的区域截图与整屏截图。应用不申请辅助功能、输入监控、摄像头或麦克风权限，截图权限也可以随时在系统设置里撤销。</div>
+        </details>
+        <details class="faq-item">
+          <summary>剪贴板内容会被上传吗？</summary>
+          <div class="a">不会。剪贴板历史存在应用沙盒内的本地数据库与文件里，应用没有联网能力，也没有任何统计 SDK。</div>
+        </details>
+        <details class="faq-item">
+          <summary>支持 Intel Mac 吗？</summary>
+          <div class="a">当前版本仅支持 Apple Silicon（arm64）与 macOS 15 或更高版本。Intel 支持需要单独构建与测试，暂未纳入计划。</div>
+        </details>
+        <details class="faq-item">
+          <summary>复制之后会自动粘贴吗？</summary>
+          <div class="a">不会。当前版本复制后需要你手动按 <span class="keycap" style="height:24px;padding:0 8px;font-size:12px">⌘V</span>，屏幕中央会显示「已复制」作为提示。自动粘贴需要额外的系统授权链路，仍在评估。</div>
+        </details>
+        <details class="faq-item">
+          <summary>和 iShot、Raycast、Alfred 冲突吗？</summary>
+          <div class="a">它们若占用了相同的 Option 快捷键，注册会失败并给出提示。你可以在设置里重新录制快捷键，或先关闭对方的同名快捷键。</div>
+        </details>
+        <details class="faq-item">
+          <summary>数据存在哪里，怎么清除？</summary>
+          <div class="a">全部在应用沙盒容器内。你可以在应用里清空剪贴板、删除待办与短语，或者直接删除应用来清除全部本地数据。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
 </main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">⌥</span>
+          OhMyOption
+        </a>
+        <p>以 Option 为统一入口的 macOS 效率工具。为那些不想再装六个小工具的人做。</p>
+      </div>
+      <div class="foot-col">
+        <h4>产品</h4>
+        <a href="#shortcuts">快捷键</a>
+        <a href="#demo">交互演示</a>
+        <a href="#screens">界面截图</a>
+        <a href="#price">价格</a>
+      </div>
+      <div class="foot-col">
+        <h4>支持</h4>
+        <a href="support.html">使用与支持</a>
+        <a href="privacy.html">隐私政策</a>
+        <a href="mailto:zweizhao@foxmail.com">zweizhao@foxmail.com</a>
+        <a href="#faq">常见问题</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 污斑兔. 保留所有权利。</span>
+      <span>macOS 15+ · Apple Silicon · 数据只保存在本机</span>
+    </div>
+  </div>
+</footer>
+
+<dialog class="beta" id="betaDialog" aria-labelledby="betaTitle">
+  <div class="beta-card">
+    <form method="dialog" class="beta-close-form">
+      <button class="beta-close" aria-label="关闭弹框">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </form>
+    <span class="beta-badge">TestFlight 内测</span>
+    <h2 class="beta-title" id="betaTitle">发邮件，把邀请发你</h2>
+    <p class="beta-lead">内测名额有限。发邮件时说明来意，比如 Mac 型号和系统版本，我会尽快把 TestFlight 邀请发给你。</p>
+    <div class="beta-contacts">
+      <div class="beta-item">
+        <span class="beta-ico beta-ico-mail" aria-hidden="true">@</span>
+        <span class="beta-meta">
+          <a class="beta-value" href="mailto:zweizhao@foxmail.com">zweizhao@foxmail.com</a>
+        </span>
+        <button type="button" class="beta-copy" data-copy="zweizhao@foxmail.com">复制</button>
+      </div>
+    </div>
+    <p class="beta-note">邮件里说明来意。</p>
+  </div>
+</dialog>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="查看大图">
+  <img alt="" id="lightboxImg">
+</div>
+
+<script src="assets/app.js" defer></script>
 </body>
 </html>

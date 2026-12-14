@@ -1,54 +1,109 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OhMyOption 技术支持</title>
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>使用与支持 — OhMyOption</title>
+<meta name="description" content="OhMyOption 使用说明、快捷键速查、常见问题与联系方式。">
+<link rel="canonical" href="https://kvker.github.io/ohmyoption-pages/support.html">
+<meta name="theme-color" content="#05070c">
+<link rel="icon" href="favicon.png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-<main>
-  <header>
-    <div class="logo">⌥</div>
-    <div>
-      <h1>技术支持</h1>
-      <div class="sub">OhMyOption · macOS 15.0 或更高版本 · Apple Silicon</div>
-    </div>
-  </header>
+<div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+<div class="grid-lines" aria-hidden="true"></div>
 
-  <div class="card">
-    <h2>如何打开</h2>
-    <p>OhMyOption 是菜单栏应用，启动后不会出现在 Dock。点击菜单栏的 ⌥ 图标，或使用下面的快捷键。</p>
-
-    <h2>快捷键</h2>
-    <p><strong>⌥S</strong> 区域截图（遮罩内按空格整屏） · <strong>⌥C</strong> 剪贴板 · <strong>⌥D</strong> 待办 · <strong>⌥P</strong> 短语 · <strong>⌥N</strong> 便利贴 · <strong>⌥A</strong> 应用切换 · <strong>⌥1–9 / ⌥0</strong> 应用直达（1 是 Finder）。</p>
-
-    <h2>截图是黑屏或无法截图</h2>
-    <p>请前往「系统设置 → 隐私与安全性 → 屏幕与系统音频录制」，确认 OhMyOption 已勾选，然后重新启动应用。首次截图时系统会请求权限。</p>
-
-    <h2>快捷键没有响应</h2>
-    <p>如果 iShot、Raycast、Alfred 等工具占用了相同的 Option 快捷键，请关闭冲突快捷键，或退出该工具后重新启动 OhMyOption。也可以在「设置」里重新录制快捷键。</p>
-
-    <h2>剪贴板历史没有记录</h2>
-    <p>请确认复制的内容为文字、图片或文件，并保持应用运行（菜单栏 ⌥ 图标可见）。</p>
-
-    <h2>复制后没有自动粘贴</h2>
-    <p>当前版本复制后需要手动按 ⌘V。应用会在屏幕中央显示「已复制」，不会自动发送粘贴操作。</p>
-
-    <h2>如何清空剪贴板历史</h2>
-    <p>打开剪贴板（⌥C），点击右下角「清空」。</p>
-
-    <h2>数据保存在哪里</h2>
-    <p>剪贴板、待办、短语和设置都保存在本机应用沙盒内。删除应用会清除这些数据。</p>
-
-    <h2>如何退出</h2>
-    <p>点击菜单栏 ⌥ 图标 → 退出 OhMyOption。</p>
-
-    <h2>联系支持</h2>
-    <p>邮箱：<a href="mailto:zweizhao@foxmail.com">zweizhao@foxmail.com</a></p>
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html" aria-label="OhMyOption 首页">
+      <span class="brand-mark" aria-hidden="true">⌥</span>
+      OhMyOption
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="index.html#demo">演示</a>
+      <a href="index.html#screens">界面</a>
+      <a href="index.html#price">价格</a>
+      <a href="privacy.html">隐私</a>
+    </nav>
+    <a class="btn btn-ghost btn-sm nav-cta" href="index.html">返回首页</a>
   </div>
+</header>
 
-  <footer>© 2026 Yue Zhao · <a href="privacy.html">隐私政策</a></footer>
+<main>
+  <section class="doc">
+    <div class="container doc-inner">
+      <a class="back" href="index.html">← 返回首页</a>
+      <h1>使用与支持</h1>
+      <p class="doc-meta">适用于 OhMyOption 1.0（macOS 15+，Apple Silicon）</p>
+
+      <div class="doc-note">OhMyOption 是菜单栏应用，启动后不会出现在 Dock。点击菜单栏的 ⌥ 图标，或直接使用下面的快捷键。</div>
+
+      <h2>系统要求</h2>
+      <ul>
+        <li>macOS 15.0 或更高版本</li>
+        <li>Apple Silicon（arm64）</li>
+      </ul>
+
+      <h2>快捷键</h2>
+      <ul>
+        <li><strong>⌥S</strong>：区域截图</li>
+        <li><strong>空格</strong>：截图遮罩内整屏预选</li>
+        <li><strong>⌥C</strong>：剪贴板历史</li>
+        <li><strong>⌥D</strong>：待办</li>
+        <li><strong>⌥P</strong>：短语</li>
+        <li><strong>⌥N</strong>：便利贴</li>
+        <li><strong>⌥A</strong>：应用切换</li>
+        <li><strong>⌥1–9 / ⌥0</strong>：直接切换到第 1–9 / 第 10 个应用，1 是 Finder</li>
+      </ul>
+
+      <h2>常见问题</h2>
+
+      <h3>截图是黑屏或无法截图</h3>
+      <p>请前往「系统设置 → 隐私与安全性 → 屏幕与系统音频录制」，确认 OhMyOption 已勾选，然后重新启动应用。首次截图时系统会请求权限。</p>
+
+      <h3>快捷键没有响应</h3>
+      <p>如果 iShot、Raycast、Alfred 等工具占用了相同的 Option 快捷键，请关闭冲突快捷键，或退出该工具后重新启动 OhMyOption。也可以在「设置」里重新录制快捷键。</p>
+
+      <h3>剪贴板历史没有记录</h3>
+      <p>请确认复制的内容为文字、图片或文件，并保持应用运行（菜单栏 ⌥ 图标可见）。</p>
+
+      <h3>复制后没有自动粘贴</h3>
+      <p>当前版本复制后需要手动按 ⌘V。应用会在屏幕中央显示「已复制」，不会自动发送粘贴操作。</p>
+
+      <h3>便利贴会一直留在桌面上吗</h3>
+      <p>不会。便利贴是随手记：失焦、切换功能或截图时收起，半透明的便签会被销毁；已保存的便签下次打开 ⌥N 时会恢复。</p>
+
+      <h3>如何清空剪贴板历史</h3>
+      <p>打开剪贴板（⌥C），点击右下角「清空」。</p>
+
+      <h3>数据保存在哪里</h3>
+      <p>剪贴板、待办、短语、便利贴和设置都保存在本机应用沙盒内。删除应用会清除这些数据。</p>
+
+      <h3>如何退出</h3>
+      <p>点击菜单栏 ⌥ 图标 → 退出 OhMyOption。</p>
+
+      <h2>申请内测</h2>
+      <p>邮件：<a href="mailto:zweizhao@foxmail.com">zweizhao@foxmail.com</a></p>
+      <p>发邮件时说明来意，例如 Mac 型号与系统版本，我会尽快把 TestFlight 邀请发给你。</p>
+
+      <h2>联系支持</h2>
+      <p>使用问题、退款或功能反馈都可以发到同一个邮箱：<a href="mailto:zweizhao@foxmail.com">zweizhao@foxmail.com</a>。</p>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="container">
+    <div class="foot-bottom" style="margin-top:0;border-top:0;padding-top:0">
+      <span>© 2026 污斑兔. 保留所有权利。</span>
+      <span><a href="index.html">首页</a> · <a href="privacy.html">隐私政策</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
 </body>
 </html>

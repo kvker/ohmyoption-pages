@@ -1,56 +1,91 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OhMyOption 隐私政策</title>
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>隐私政策 — OhMyOption</title>
+<meta name="description" content="OhMyOption 不收集、不上传、不共享任何个人数据。剪贴板、待办、短语与截图都只保存在你的 Mac 上。">
+<link rel="canonical" href="https://kvker.github.io/ohmyoption-pages/privacy.html">
+<meta name="theme-color" content="#05070c">
+<link rel="icon" href="favicon.png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-<main>
-  <header>
-    <div class="logo">⌥</div>
-    <div>
-      <h1>隐私政策</h1>
-      <div class="sub">OhMyOption · 最后更新：2026 年 12 月 10 日</div>
-    </div>
-  </header>
+<div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+<div class="grid-lines" aria-hidden="true"></div>
 
-  <div class="card">
-    <p>OhMyOption 是一款围绕 Option 键的 macOS 效率工具。我们非常重视你的隐私。<strong>OhMyOption 不收集、不上传、不共享任何个人数据。</strong></p>
-
-    <h2>数据如何保存在你的设备上</h2>
-    <ul>
-      <li><strong>剪贴板历史</strong>：你复制过的文字、图片和文件路径仅保存在本机的应用沙盒内，用于展示剪贴板历史。我们无法访问这些数据。</li>
-      <li><strong>截图</strong>：截图仅在本地捕获、编辑和保存。除非你主动保存或复制，截图不会离开你的设备。</li>
-      <li><strong>待办与短语</strong>：你输入的待办和短语仅保存在本机应用沙盒内的数据库中，用于展示和管理。</li>
-      <li><strong>应用列表</strong>：为了提供应用切换功能，OhMyOption 读取 macOS Dock 的固定应用列表。该信息仅在本机使用，不会被上传。</li>
-      <li><strong>设置</strong>：你的偏好设置保存在本机应用沙盒内。</li>
-    </ul>
-
-    <h2>网络访问</h2>
-    <p>OhMyOption 不连接互联网，不包含分析 SDK、广告 SDK 或第三方统计工具。</p>
-
-    <h2>权限说明</h2>
-    <ul>
-      <li><strong>屏幕录制</strong>：用于截图（遮罩内按空格可整屏预选）。</li>
-      <li>以上权限均由 macOS 系统管理，你可以随时在「系统设置 → 隐私与安全性」中撤销。</li>
-    </ul>
-
-    <h2>数据删除</h2>
-    <p>你可以在应用内清空剪贴板历史、删除待办或短语，或者删除应用以清除全部本地数据。</p>
-
-    <h2>儿童隐私</h2>
-    <p>OhMyOption 不面向儿童，也不收集任何用户数据。</p>
-
-    <h2>政策变更</h2>
-    <p>如果本政策发生变更，我们会在应用更新说明中告知。</p>
-
-    <h2>联系方式</h2>
-    <p>如有疑问，请联系：<a href="mailto:zweizhao@foxmail.com">zweizhao@foxmail.com</a></p>
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html" aria-label="OhMyOption 首页">
+      <span class="brand-mark" aria-hidden="true">⌥</span>
+      OhMyOption
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="index.html#demo">演示</a>
+      <a href="index.html#screens">界面</a>
+      <a href="index.html#price">价格</a>
+      <a href="support.html">支持</a>
+    </nav>
+    <a class="btn btn-ghost btn-sm nav-cta" href="index.html">返回首页</a>
   </div>
+</header>
 
-  <footer>© 2026 Yue Zhao · <a href="support.html">技术支持</a></footer>
+<main>
+  <section class="doc">
+    <div class="container doc-inner">
+      <a class="back" href="index.html">← 返回首页</a>
+      <h1>隐私政策</h1>
+      <p class="doc-meta">最后更新：2026 年 12 月 10 日</p>
+
+      <p>OhMyOption 是一款围绕 Option 键的 macOS 效率工具，我们非常重视你的隐私。</p>
+
+      <h2>我们收集什么数据</h2>
+      <p><strong>OhMyOption 不收集、不上传、不共享任何个人数据。</strong></p>
+
+      <h2>数据如何保存在你的设备上</h2>
+      <ul>
+        <li><strong>剪贴板历史</strong>：你复制过的文字、图片和文件路径仅保存在本机的应用沙盒内（<code>~/Library/Containers/cn.wubantu.appohmyoption</code>），用于在本机展示剪贴板历史。我们无法访问这些数据。</li>
+        <li><strong>截图</strong>：截图仅在本地捕获、编辑和保存。除非你主动保存或复制，截图不会离开你的设备。</li>
+        <li><strong>待办、短语与便利贴</strong>：你输入的待办、短语和便利贴内容仅保存在本机应用沙盒内的数据库中，用于展示和管理。</li>
+        <li><strong>应用列表</strong>：为了提供应用切换功能，OhMyOption 读取 macOS Dock 的固定应用列表。该信息仅在本机使用，不会被上传。</li>
+        <li><strong>设置</strong>：你的偏好设置保存在本机应用沙盒内。</li>
+      </ul>
+
+      <h2>网络访问</h2>
+      <p>OhMyOption 不连接互联网，不包含分析 SDK、广告 SDK 或第三方统计工具。</p>
+
+      <h2>权限说明</h2>
+      <ul>
+        <li><strong>屏幕录制</strong>：用于区域截图（含空格整屏预选）。</li>
+      </ul>
+      <p>以上权限均由 macOS 系统管理，你可以随时在「系统设置 → 隐私与安全性」中撤销。</p>
+
+      <h2>数据删除</h2>
+      <p>你可以在应用内清空剪贴板历史、删除待办、短语或便利贴，或者删除应用以清除全部本地数据。</p>
+
+      <h2>儿童隐私</h2>
+      <p>OhMyOption 不面向儿童，也不收集任何用户数据。</p>
+
+      <h2>政策变更</h2>
+      <p>如果本政策发生变更，我们会在应用更新说明中告知。</p>
+
+      <h2>联系方式</h2>
+      <p>如有疑问，请联系：<a href="mailto:zweizhao@foxmail.com">zweizhao@foxmail.com</a></p>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="container">
+    <div class="foot-bottom" style="margin-top:0;border-top:0;padding-top:0">
+      <span>© 2026 污斑兔. 保留所有权利。</span>
+      <span><a href="index.html">首页</a> · <a href="support.html">支持</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
 </body>
 </html>
